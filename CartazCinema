@@ -1,0 +1,90 @@
+import java.util.Scanner;
+
+public class CartazCinema {
+
+    static void main() {
+
+        Scanner scr = new Scanner(System.in);
+
+        //Cabeçalho inicial indicando que é o cartaz
+        System.out.println("-----------------------------------");
+        System.out.println("---------- Cine Iguatemi ----------");
+        System.out.println("-----------------------------------");
+        System.out.println(" ");
+
+        //Cartaz de filmes para efetuar a escolha
+        System.out.println("-------- Filmes em Cartaz ---------");
+        System.out.println("Escolha o filme desejado: ");
+        System.out.println(" ");
+        System.out.println("1 - Project Hail Mary");
+        System.out.println("2 - Spider-Man Brand New Day");
+        System.out.println("3 - Código : Vingança");
+        System.out.println("------------------------------------");
+        System.out.println(" ");
+
+        //Escolha do filme
+        System.out.println("Qual filme deseja assistir?");
+        System.out.println(" ");
+        System.out.print("Digite o número do filme: ");
+        Integer film = scr.nextInt();
+
+        //Horários disponíveis dos filmes
+        System.out.println("------------- Horários --------------");
+        System.out.println("1 - 14:00");
+        System.out.println("2 - 15:00");
+        System.out.println("3 - 18:00");
+        System.out.println("--------------------------------------");
+        System.out.println(" ");
+
+        System.out.print("Escolha o horário do filme: ");
+        Integer hrs = scr.nextInt();
+
+        //Definição de valores e quantidade de ingressos(Ex.: Meia, inteira, estudante, VIP)
+        System.out.println("----------- Tipo de ingresso ---------");
+        System.out.println("1 - Inteira (R$ 44,00)");
+        System.out.println("2 - Meia (R$ 22,00)");
+        System.out.println("3 - Estudante (R$ 15,00)");
+        System.out.println("4 - Vip (R$ 80,00)");
+        System.out.println("--------------------------------------");
+        System.out.println(" ");
+        System.out.print("Escolha o ingresso desejado: "); //AÇÃO DE ESCOLHA DO TIPO DE INGRESSO
+        int ing = scr.nextInt();
+
+        //Quantidade de ingressos pode ser quantos quiser, dependendo do numero basta mult. pelo valor
+        System.out.println("Quantos ingressos deseja? (Escolha de 1 a 15)");
+        System.out.println("Digite a quantidade: ");
+        int qntIng = scr.nextInt();
+
+        //Enquanto o qntIng for maior que 15 ou menor/igual a zero, o sistema reiniciará
+
+        while (qntIng <= 0 || qntIng > 15) {
+
+            System.out.println("Valor inválido. Escolha um valor entre 1 e 15.");
+            System.out.print("Digite novamente o valor: ");
+            qntIng = scr.nextInt();
+            System.out.println(" ");
+        }
+
+        System.out.println("Quantidade aceita! "+ qntIng + " Ingressos.");
+
+        double precoUnitario = 0.0;   //DECLARAÇÃO DE VARIAVEL DO PREÇO
+
+            if (ing == 1) {
+                precoUnitario = 44.00; //Inteira       //EM JAVA ATRIBUIÃO DE VALOR É COM "=" E SEM PARENTESES
+            } else if (ing == 2) {
+                precoUnitario = 22.00; //Meia
+            } else if (ing == 3) {
+                precoUnitario = 15.00; //Estudante
+            } else if (ing == 4) {
+                precoUnitario = 80.00;
+            }
+
+
+            Double total = precoUnitario * qntIng;
+
+            System.out.println("O total a pagar é R$" + total);
+
+        System.out.println("-------------------------------------------");
+        System.out.println("Pagamento realizado! Tenha um bom filme!");
+    }
+}
